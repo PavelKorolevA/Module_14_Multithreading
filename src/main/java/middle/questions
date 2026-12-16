@@ -1,0 +1,10 @@
+Thread-0 — автоматически выданное имя. 5 — стандартный приоритет. main — группа потоков.
+На новых версиях Java представление Thread.toString() может включать ID и другие детали.
+В примере выводятся отдельные поля, чтобы результат не зависел от формата toString().
+
+Без setDaemon(true) JVM продолжает работать, пока активен рабочий поток. С флагом daemon
+завершение main может остановить JVM вместе с фоновым потоком. setDaemon вызывают до start().
+
+middle.task.two.Main --observe и middle.task.three.Main --observe оставляют процесс для наблюдения.
+На вкладке Threads в JConsole найдите NewThreadName; он большую часть времени в TIMED_WAITING.
+middle.task.three.Main также печатает состояния всех видимых потоков через ThreadMXBean.
